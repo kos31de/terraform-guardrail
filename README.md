@@ -58,6 +58,38 @@ This pattern is recommended for users who have experience with AWS Control Tower
 
 - Terraform backend, [configured](https://developer.hashicorp.com/terraform/language/settings/backends/configuration#using-a-backend-block) (Terraform documentation).
 
+## Per-environment state split
+
+You can manage separate Terraform state per environment by using small root modules under `envs/`, each with its own backend and variables file. Example layout:
+
+```
+envs/
+  first/
+    backend.tf      # local backend pointing to first.tfstate (or configure S3 backend here)
+    main.tf         # invokes module "../.."
+    variables.tfvars
+  test/
+    backend.tf      # local backend pointing to test.tfstate (or configure S3 backend here)
+    main.tf
+    variables_test.tfvars
+```
+
+Run each environment independently:
+
+```
+cd envs/test
+terraform init
+terraform plan -var-file=variables_test.tfvars
+terraform apply -var-file=variables_test.tfvars
+
+cd ../first
+terraform init
+terraform plan -var-file=variables.tfvars
+terraform apply -var-file=variables.tfvars
+```
+
+To use a remote backend (recommended for teams), replace the local backend block in each `envs/*/backend.tf` with an S3 (or other) backend and set a unique `key` per environment.
+
 ### Limitations
 
 - For AWS Control Tower controls, this pattern requires the use of [global identifiers](https://docs.aws.amazon.com/controltower/latest/controlreference/all-global-identifiers.html) that are in the following format:
