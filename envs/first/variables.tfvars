@@ -2,7 +2,7 @@ controls = [
   {
     control_names = [
       "8yfgv1as4flg600mdijhjyq69", # API_GW_CACHE_ENABLED_AND_ENCRYPTED
-      # "5mhjhod4ky44haldvja2v4x3a", # CT.APIGATEWAY.PR.1
+      "5mhjhod4ky44haldvja2v4x3a", # CT.APIGATEWAY.PR.1
       # "b7a0rdepu2tfjgo0ddxo9waw0", # CT.APIGATEWAY.PR.2
       # "1nbiz41n920vxbjbyfh05h0v6", # CT.APIGATEWAY.PR.3
       # "ro9dk09errhg8vo6flro4o7n", # CT.APIGATEWAY.PR.4
